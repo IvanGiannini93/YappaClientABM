@@ -5,6 +5,7 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -67,13 +68,10 @@ public class ClienteController {
 	}
 	
 	@PostMapping
-	public void insert(@Valid @RequestBody ClienteDto clienteDto) {
+	public ResponseEntity<Void> insert(@Valid @RequestBody ClienteDto clienteDto) {
 		LOG.info("POST /clientes");
-		try {
-			service.save(clienteDto);			
-		} catch (Exception e) {
-			LOG.error(e.getMessage());
-		}
+		service.save(clienteDto);
+		return ResponseEntity.status(HttpStatus.CREATED).build();
 	}
 	
 	@PutMapping("/{id}")

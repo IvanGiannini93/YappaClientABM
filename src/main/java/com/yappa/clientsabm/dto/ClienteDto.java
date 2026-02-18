@@ -16,9 +16,13 @@ public class ClienteDto {
 	private Integer id;
 	
 	@NotBlank(message = "El nombre es obligatorio")
+	@Pattern(regexp = "^[\\p{L}]+(?:\\s[\\p{L}]+)*$", 
+    message = "El nombre solo puede contener letras")
 	private String nombres;
 	
 	@NotBlank(message = "El apellido es obligatorio")
+	@Pattern(regexp = "^[\\p{L}]+(?:\\s[\\p{L}]+)*$",
+	message = "El apellido solo puede contener letras")
 	private String apellidos;
 	
 	@NotNull(message = "La fecha de nacimiento es obligatorio")
